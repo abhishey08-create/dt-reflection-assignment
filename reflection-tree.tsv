@@ -1,0 +1,61 @@
+id	parentId	type	text	options	target	signal
+
+START	null	start	Good evening. Let’s reflect on your day.			
+
+A1_OPEN	START	question	How was your day overall?	Productive|Okay|Tough|Frustrating		
+
+A1_DECISION	A1_OPEN	decision		answer=Productive|Okay:A1_Q_HIGH;answer=Tough|Frustrating:A1_Q_LOW		
+
+A1_Q_HIGH	A1_DECISION	question	What made your day go well?	My effort|Team support|Luck|I adapted well		axis1:internal
+
+A1_Q_LOW	A1_DECISION	question	When things went wrong, what did you feel?	I could improve|Others caused it|Bad luck|I felt stuck		axis1:external
+
+A1_Q2	A1_Q_HIGH	question	When facing a challenge, what did you do?	Took action|Waited|Asked help|Ignored it		axis1:internal
+
+A1_Q3	A1_Q_LOW	question	What stopped you from acting?	Fear|Confusion|Dependence on others|No clarity		axis1:external
+
+A1_REFLECT_INT	A1_Q2	reflection	You showed ownership in your actions today. That builds strong personal control.			axis1:internal
+
+A1_REFLECT_EXT	A1_Q3	reflection	It felt outside your control, but noticing this is the first step to taking charge.			axis1:external
+
+BRIDGE_1_2	A1_REFLECT_INT	bridge	Now let’s look at what you gave today.		A2_OPEN	
+BRIDGE_1_2B	A1_REFLECT_EXT	bridge	Now let’s look at what you gave today.		A2_OPEN	
+
+A2_OPEN	BRIDGE_1_2	question	What best describes your interaction today?	I helped someone|I did my work|I expected appreciation|I felt ignored		
+
+A2_DECISION	A2_OPEN	decision		answer=I helped someone:A2_Q_CONTRIB;answer=I expected appreciation|I felt ignored:A2_Q_ENTITLE		
+
+A2_Q_CONTRIB	A2_DECISION	question	How did you contribute?	Helped teammate|Shared knowledge|Did extra work|Solved a problem		axis2:contribution
+
+A2_Q_ENTITLE	A2_DECISION	question	What did you expect today?	Recognition|Support|Fair treatment|Rewards		axis2:entitlement
+
+A2_Q2	A2_Q_CONTRIB	question	Did you go beyond your role?	Yes|No|A little|Not sure		axis2:contribution
+
+A2_Q3	A2_Q_ENTITLE	question	How did you react when expectations weren't met?	Frustrated|Ignored|Complained|Moved on		axis2:entitlement
+
+A2_REFLECT_POS	A2_Q2	reflection	You contributed beyond expectations. That creates real value.			axis2:contribution
+
+A2_REFLECT_NEG	A2_Q3	reflection	Expecting more is natural, but contribution creates stronger growth.			axis2:entitlement
+
+BRIDGE_2_3	A2_REFLECT_POS	bridge	Now let’s expand your perspective.		A3_OPEN	
+BRIDGE_2_3B	A2_REFLECT_NEG	bridge	Now let’s expand your perspective.		A3_OPEN	
+
+A3_OPEN	BRIDGE_2_3	question	Who were you mainly thinking about today?	Myself|My team|A colleague|Customer		
+
+A3_DECISION	A3_OPEN	decision		answer=Myself:A3_Q_SELF;answer=My team|A colleague|Customer:A3_Q_OTHERS		
+
+A3_Q_SELF	A3_DECISION	question	How did your focus affect your day?	Increased stress|Neutral|No clarity|Self-pressure		axis3:self
+
+A3_Q_OTHERS	A3_DECISION	question	How did others influence your day?	Team success|Helped someone|Learned from others|Added value		axis3:others
+
+A3_REFLECT_SELF	A3_Q_SELF	reflection	You focused inward today. Expanding your view may reduce stress and increase meaning.			axis3:self
+
+A3_REFLECT_OTHERS	A3_Q_OTHERS	reflection	You thought beyond yourself. That creates impact and connection.			axis3:others
+
+SUMMARY_SELF	A3_REFLECT_SELF	summary	Today you showed control, contribution, and awareness. Reflect and improve tomorrow.		
+
+SUMMARY_OTHERS	A3_REFLECT_OTHERS	summary	Today you showed control, contribution, and awareness. Reflect and improve tomorrow.		
+
+END1	SUMMARY_SELF	end	See you tomorrow!		
+
+END2	SUMMARY_OTHERS	end	See you tomorrow!		
