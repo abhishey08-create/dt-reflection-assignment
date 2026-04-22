@@ -40,7 +40,3 @@ Each answer leads to a predefined path.
 At the end, a summary reflection is generated.
 
 ---
-
-### Note
-
-AI tools were used during development for structuring and refinement, but the final system is fully deterministic.
